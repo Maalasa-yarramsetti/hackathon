@@ -187,24 +187,6 @@ body.dark-mode .event-meta {
   background-color: var(--accent-color);
 }
 
-.past-events-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 1rem;
-}
-.gallery-item img,
-.gallery-item video {
-  width: 100%;
-  border-radius: 8px;
-  height: 200px;
-  object-fit: cover;
-}
-.gallery-caption {
-  text-align: center;
-  font-weight: 500;
-  font-size: 0.9rem;
-}
-
 .calendar-container {
   flex: 1;
 }
@@ -316,4 +298,36 @@ body.dark-mode .event-popup-content h4 {
   font-size: 1.5rem;
   cursor: pointer;
   color: inherit;
+}
+
+/* --- RESPONSIVE STYLES FOR MOBILE --- */
+@media (max-width: 768px) {
+  .events-page-container {
+    flex-direction: column;
+  }
+
+  .calendar-container {
+    order: 1; /* Move calendar to the top */
+  }
+  .events-content {
+    order: 2; /* Move event list below the calendar */
+  }
+
+  .calendar-widget {
+    position: static; /* Disable floating on mobile */
+    margin-bottom: 2rem;
+  }
+
+  .event-card {
+    flex-direction: column;
+  }
+
+  .event-card-image {
+    width: 100%;
+    height: 200px;
+  }
+
+  .event-card-content {
+    padding: 1.5rem;
+  }
 }
