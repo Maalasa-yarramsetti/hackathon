@@ -1,17 +1,24 @@
+// src/index.js
+
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import "slick-carousel/slick/slick.css"; 
+import "slick-carousel/slick/slick-theme.css";
 import './index.css';
 import App from './App';
-import reportWebVitals from './reportWebVitals';
+import { register } from './serviceWorkerRegistration'; // <-- UPDATED IMPORT
+import { GoogleOAuthProvider } from '@react-oauth/google';
+
+const GOOGLE_CLIENT_ID = "680601988888-s6hjrpa3knfss2sj12hjcqgn9h12o8ko.apps.googleusercontent.com";
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
+      <App />
+    </GoogleOAuthProvider>
   </React.StrictMode>
 );
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
+// This enables the service worker for offline capabilities
+register(); // <-- UPDATED FUNCTION CALL
